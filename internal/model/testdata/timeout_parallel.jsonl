@@ -45,7 +45,7 @@
 {"Time":"2026-09-08T14:15:11.233814+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"time.Sleep(0x8bb2c97000)\n"}
 {"Time":"2026-09-08T14:15:11.233817+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/opt/homebrew/Cellar/go/1.26.3/libexec/src/runtime/time.go:363 +0x150\n"}
 {"Time":"2026-09-08T14:15:11.233822+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"awkward/pkg_timeout_parallel.TestHangA(0x734ef43e6248?)\n"}
-{"Time":"2026-09-08T14:15:11.23383+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/Users/ibrahim/Astrais/frameworks/qualflare-go/test/integration/fixtures/awkward/pkg_timeout_parallel/i_test.go:11 +0x2c\n"}
+{"Time":"2026-09-08T14:15:11.23383+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/home/runner/work/qualflare-go/test/integration/fixtures/awkward/pkg_timeout_parallel/i_test.go:11 +0x2c\n"}
 {"Time":"2026-09-08T14:15:11.233835+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"testing.tRunner(0x734ef43e6248, 0x105007ef8)\n"}
 {"Time":"2026-09-08T14:15:11.233839+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/opt/homebrew/Cellar/go/1.26.3/libexec/src/testing/testing.go:2036 +0xc4\n"}
 {"Time":"2026-09-08T14:15:11.233843+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"created by testing.(*T).Run in goroutine 1\n"}
@@ -55,7 +55,7 @@
 {"Time":"2026-09-08T14:15:11.233866+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"time.Sleep(0x8bb2c97000)\n"}
 {"Time":"2026-09-08T14:15:11.23387+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/opt/homebrew/Cellar/go/1.26.3/libexec/src/runtime/time.go:363 +0x150\n"}
 {"Time":"2026-09-08T14:15:11.233874+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"awkward/pkg_timeout_parallel.TestHangB(0x734ef43e6488?)\n"}
-{"Time":"2026-09-08T14:15:11.233878+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/Users/ibrahim/Astrais/frameworks/qualflare-go/test/integration/fixtures/awkward/pkg_timeout_parallel/i_test.go:12 +0x2c\n"}
+{"Time":"2026-09-08T14:15:11.233878+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/home/runner/work/qualflare-go/test/integration/fixtures/awkward/pkg_timeout_parallel/i_test.go:12 +0x2c\n"}
 {"Time":"2026-09-08T14:15:11.233882+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"testing.tRunner(0x734ef43e6488, 0x105007f00)\n"}
 {"Time":"2026-09-08T14:15:11.233886+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/opt/homebrew/Cellar/go/1.26.3/libexec/src/testing/testing.go:2036 +0xc4\n"}
 {"Time":"2026-09-08T14:15:11.23389+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"created by testing.(*T).Run in goroutine 1\n"}
@@ -65,7 +65,7 @@
 {"Time":"2026-09-08T14:15:11.233905+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"time.Sleep(0x8bb2c97000)\n"}
 {"Time":"2026-09-08T14:15:11.233909+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/opt/homebrew/Cellar/go/1.26.3/libexec/src/runtime/time.go:363 +0x150\n"}
 {"Time":"2026-09-08T14:15:11.233913+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"awkward/pkg_timeout_parallel.TestHangC(0x734ef43e66c8?)\n"}
-{"Time":"2026-09-08T14:15:11.233917+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/Users/ibrahim/Astrais/frameworks/qualflare-go/test/integration/fixtures/awkward/pkg_timeout_parallel/i_test.go:13 +0x2c\n"}
+{"Time":"2026-09-08T14:15:11.233917+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/home/runner/work/qualflare-go/test/integration/fixtures/awkward/pkg_timeout_parallel/i_test.go:13 +0x2c\n"}
 {"Time":"2026-09-08T14:15:11.233921+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"testing.tRunner(0x734ef43e66c8, 0x105007f08)\n"}
 {"Time":"2026-09-08T14:15:11.233925+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"\t/opt/homebrew/Cellar/go/1.26.3/libexec/src/testing/testing.go:2036 +0xc4\n"}
 {"Time":"2026-09-08T14:15:11.233941+03:00","Action":"output","Package":"awkward/pkg_timeout_parallel","Test":"TestHangC","Output":"created by testing.(*T).Run in goroutine 1\n"}

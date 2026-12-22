@@ -20,7 +20,7 @@
 {"Time":"2026-09-08T14:12:50.085305+03:00","Action":"output","Package":"awkward/pkg_panic","Test":"TestPanickingSubtest","Output":"panic({0x10452da60?, 0x104560a40?})\n"}
 {"Time":"2026-09-08T14:12:50.085315+03:00","Action":"output","Package":"awkward/pkg_panic","Test":"TestPanickingSubtest","Output":"\t/opt/homebrew/Cellar/go/1.26.3/libexec/src/runtime/panic.go:860 +0x12c\n"}
 {"Time":"2026-09-08T14:12:50.085325+03:00","Action":"output","Package":"awkward/pkg_panic","Test":"TestPanickingSubtest","Output":"awkward/pkg_panic.TestPanickingSubtest.func2(0x13b4341e86c8?)\n"}
-{"Time":"2026-09-08T14:12:50.085334+03:00","Action":"output","Package":"awkward/pkg_panic","Test":"TestPanickingSubtest","Output":"\t/Users/ibrahim/Astrais/frameworks/qualflare-go/test/integration/fixtures/awkward/pkg_panic/c_test.go:8 +0x2c\n"}
+{"Time":"2026-09-08T14:12:50.085334+03:00","Action":"output","Package":"awkward/pkg_panic","Test":"TestPanickingSubtest","Output":"\t/home/runner/work/qualflare-go/test/integration/fixtures/awkward/pkg_panic/c_test.go:8 +0x2c\n"}
 {"Time":"2026-09-08T14:12:50.085343+03:00","Action":"output","Package":"awkward/pkg_panic","Test":"TestPanickingSubtest","Output":"testing.tRunner(0x13b4341e86c8, 0x10455ff88)\n"}
 {"Time":"2026-09-08T14:12:50.08541+03:00","Action":"output","Package":"awkward/pkg_panic","Test":"TestPanickingSubtest","Output":"\t/opt/homebrew/Cellar/go/1.26.3/libexec/src/testing/testing.go:2036 +0xc4\n"}
 {"Time":"2026-09-08T14:12:50.085435+03:00","Action":"output","Package":"awkward/pkg_panic","Test":"TestPanickingSubtest","Output":"created by testing.(*T).Run in goroutine 18\n"}
