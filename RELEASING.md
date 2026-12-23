@@ -115,11 +115,15 @@ stanza; `tap_migrations.json` is the supported path.
 smoke test that ran `qualflare-go -version` is gone. The release workflow still
 runs the binary before publishing, which is the check that actually mattered.
 
-**Why the `xattr` postflight hook exists:** the binaries carry a cosign
+**Why the cask clears the quarantine flag:** the binaries carry a cosign
 signature, which is not Apple notarization. A cask downloads the archive itself,
 so macOS quarantines it and reports "damaged and cannot be opened" — something
-the old formula never hit. The hook is guarded on `OS.mac?` because the same
-cask installs on Linux.
+the old formula never hit. The step is a `custom_block` in `.goreleaser.yml`:
+`postflight_steps` on Homebrew 6.0.16 and later, which deprecated the Ruby
+`postflight` block, and the old `postflight`, guarded on `OS.mac?`, on older
+Homebrew. The steps form runs with `must_succeed: false` because the same cask
+installs on Linux, where there is no `xattr`. `qualflare-cli` and
+`qualflare-maestro` carry the same block.
 
 ## Notes
 
@@ -129,11 +133,12 @@ cask installs on Linux.
 - **The release workflow is fully pinned** — every action to a commit SHA, and
   goreleaser to an exact version (currently `v2.18.1`, the version that built
   v0.1.2). This job holds `contents: write` and a Sigstore signing identity, so
-  a retagged action would run with them. Bumping is deliberate: **move to
-  goreleaser v2.19** when it ships, for the `postflight_steps` cask fix
-  (goreleaser#6873) that clears the deprecation warning Homebrew prints on every
-  command touching the tap. `qualflare-cli` is pinned the same way and needs the
-  same bump.
+  a retagged action would run with them. Bumping is deliberate. The
+  `postflight_steps` cask fix that clears Homebrew's deprecation warning does
+  not need one: goreleaser v2.19 added native `install_steps` hooks
+  (goreleaser#6873), but they write `postflight_steps` with no fallback, so the
+  cask would stop loading on Homebrew older than 6.0.16. The `custom_block`
+  above works on every version. `qualflare-cli` is pinned the same way.
 
 - Do **not** add a Go Report Card badge. The service was sunset and the report
   URL now serves a thank-you page. The URL still belongs in the awesome-go PR
