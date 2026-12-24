@@ -61,12 +61,37 @@ MISSING = "missing"
 # cannot tell a block at the edge from a certificate problem on the runner.
 last_problem = ""
 
+
+def seconds(name, default):
+    """A whole number of seconds from the environment, `default` without one.
+
+    An empty value counts as not set: a workflow passes one for a variable
+    that does not exist. Any other value that is not a whole number of at most
+    five digits is named and ignored. It must not end the script: the check
+    after the upload would turn a good run red and check nothing.
+    """
+    text = os.environ.get(name, "").strip()
+    if not text:
+        return default
+    # Five digits at most: nobody means a longer wait, and int() and
+    # time.sleep() both refuse a number that is long enough.
+    if text.isascii() and text.isdecimal() and len(text) <= 5:
+        return int(text)
+    # stderr: with --print the workflow captures stdout as the value.
+    print(
+        f"{name} is not a number of seconds of at most five digits "
+        f"({ascii(text[:40])}); using {default}",
+        file=sys.stderr,
+    )
+    return default
+
+
 # The upload returns before the launch is on the public record, so the check
 # waits for it. The budget is above the 120 s a shared cache may keep an answer
 # (the endpoint's Cache-Control), so a cached answer cannot fail a run.
 # Overridable so the failure path can be exercised without waiting it out.
-TIMEOUT_S = int(os.environ.get("LAUNCH_ASSERT_TIMEOUT", "180"))
-INTERVAL_S = int(os.environ.get("LAUNCH_ASSERT_INTERVAL", "5"))
+TIMEOUT_S = seconds("LAUNCH_ASSERT_TIMEOUT", 180)
+INTERVAL_S = seconds("LAUNCH_ASSERT_INTERVAL", 5)
 # Each wait on the network within one request. Past this the read counts as
 # failed and the loop asks again.
 REQUEST_TIMEOUT_S = 20
