@@ -83,7 +83,7 @@ jobs:
       # Captured BEFORE the upload so the step after it can require the number
       # to move. The script is byte-identical in every reporter repo, so there
       # is one implementation to fix rather than eight.
-      - name: Record the project's run count before uploading
+      - name: Record the project's newest public launch before uploading
         id: runs_before
         run: echo "count=$(python3 e2e/assert-launch-landed.py qualflare-go --print)" >> "$GITHUB_OUTPUT"
 
