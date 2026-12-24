@@ -82,7 +82,7 @@ jobs:
 
       # Captured BEFORE the upload so the step after it can require the number
       # to move. The script is byte-identical in every reporter repo, so there
-      # is one implementation to fix rather than eight.
+      # is one implementation to fix rather than many.
       - name: Record the project's newest public launch before uploading
         id: runs_before
         run: echo "count=$(python3 e2e/assert-launch-landed.py qualflare-go --print)" >> "$GITHUB_OUTPUT"
@@ -115,8 +115,12 @@ jobs:
         if: steps.upload.outcome == 'success'
         run: python3 e2e/assert-launch-landed.py qualflare-go --before "${{ steps.runs_before.outputs.count }}"
 
+      # `!cancelled()` on the last two steps: a condition without a status check
+      # runs only while every earlier step passed. When the upload or the launch
+      # check failed, both were skipped, and a red suite left neither its report
+      # nor its verdict.
       - name: Keep the report when something went wrong
-        if: steps.suite.outcome != 'success' || steps.verify.outcome != 'success'
+        if: ${{ !cancelled() && (steps.suite.outcome != 'success' || steps.verify.outcome != 'success') }}
         uses: actions/upload-artifact@v4
         with:
           name: e2e-results
@@ -125,7 +129,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Fail if the suite or the verifier was red
-        if: steps.suite.outcome != 'success' || steps.verify.outcome != 'success'
+        if: ${{ !cancelled() && (steps.suite.outcome != 'success' || steps.verify.outcome != 'success') }}
         run: |
           echo "::error::suite=${{ steps.suite.outcome }} verify=${{ steps.verify.outcome }}"
           exit 1
